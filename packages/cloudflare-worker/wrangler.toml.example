@@ -1,0 +1,30 @@
+name = "cloud-wake-gate"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+workers_dev = false
+
+# Copy to wrangler.toml and replace with your actual routes and ControlPlaneUrl output.
+routes = [
+  { pattern = "api.eduvia.name.ng/*", zone_name = "eduvia.name.ng" }
+  # { pattern = "api.errandy.com/*", zone_name = "errandy.com" },
+  # { pattern = "api.atlashub.com/*", zone_name = "atlashub.com" }
+]
+
+[vars]
+CONTROL_PLANE_URL = "https://REPLACE_WITH_CDK_FUNCTION_URL.lambda-url.eu-north-1.on.aws"
+ACTIVITY_THROTTLE_SECONDS = "60"
+HOST_MAP_JSON = '''
+{
+  "api.eduvia.name.ng": {
+    "projectId": "eduvia",
+    "displayName": "Eduvia"
+  },
+  "metrics.eduvia.name.ng": {
+    "projectId": "eduvia",
+    "displayName": "Eduvia Metrics"
+  }
+}
+'''
+
+# Set secret via:
+#   pnpm --filter @cloud-wake-plane/cloudflare-worker exec wrangler secret put CONTROL_PLANE_SECRET
