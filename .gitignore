@@ -1,0 +1,11 @@
+node_modules/
+dist/
+cdk.out/
+.wrangler/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+config/projects.json
+packages/cloudflare-worker/wrangler.toml

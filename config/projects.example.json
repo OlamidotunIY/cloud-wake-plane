@@ -1,0 +1,33 @@
+[
+  {
+    "projectId": "eduvia",
+    "displayName": "Eduvia API",
+    "hosts": ["api.eduvia.name.ng"],
+    "awsRegion": "eu-north-1",
+    "instanceId": "i-07d1a81043e561b3d",
+    "idleTimeoutMinutes": 30,
+    "bootGraceMinutes": 5,
+    "enabled": true,
+    "preStopSsmCommand": "export KUBECONFIG=/etc/rancher/k3s/k3s.yaml && if kubectl get cronjob mysql-s3-backup >/dev/null 2>&1; then JOB=wake-stop-backup-$(date +%s); kubectl create job --from=cronjob/mysql-s3-backup \"$JOB\" && kubectl wait --for=condition=complete \"job/$JOB\" --timeout=150s && kubectl delete job \"$JOB\" --ignore-not-found; fi"
+  },
+  {
+    "projectId": "errandy",
+    "displayName": "Errandy",
+    "hosts": ["api.errandy.example.com"],
+    "awsRegion": "eu-north-1",
+    "instanceId": "i-REPLACE_WITH_ERRANDY_INSTANCE_ID",
+    "idleTimeoutMinutes": 25,
+    "bootGraceMinutes": 3,
+    "enabled": false
+  },
+  {
+    "projectId": "atlashub",
+    "displayName": "Atlashub",
+    "hosts": ["api.atlashub.example.com"],
+    "awsRegion": "eu-north-1",
+    "instanceId": "i-REPLACE_WITH_ATLASHUB_INSTANCE_ID",
+    "idleTimeoutMinutes": 25,
+    "bootGraceMinutes": 3,
+    "enabled": false
+  }
+]
