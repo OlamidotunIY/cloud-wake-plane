@@ -1,0 +1,30 @@
+{
+  "name": "@cloud-wake-plane/aws-control-plane",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "synth": "pnpm build && cdk synth",
+    "deploy": "pnpm build && cdk deploy --require-approval broadening"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.750.0",
+    "@aws-sdk/client-ec2": "^3.750.0",
+    "@aws-sdk/client-ssm": "^3.750.0",
+    "@aws-sdk/lib-dynamodb": "^3.750.0",
+    "@cloud-wake-plane/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.148",
+    "@types/node": "^22.13.10",
+    "aws-cdk": "^2.1005.0",
+    "aws-cdk-lib": "^2.186.0",
+    "constructs": "^10.4.2",
+    "esbuild": "^0.25.1",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}
