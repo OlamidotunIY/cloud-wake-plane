@@ -1,17 +1,13 @@
-const textEncoder = new TextEncoder();
-
 /**
- * Constant-time UTF-8 string comparison safe for both Node.js and Cloudflare Workers.
+ * Constant-time string comparison safe for both Node.js and Cloudflare Workers.
  */
 export function constantTimeEqual(a: string, b: string): boolean {
-  const bytesA = textEncoder.encode(a);
-  const bytesB = textEncoder.encode(b);
-  const maxLen = Math.max(bytesA.length, bytesB.length);
-  let diff = bytesA.length ^ bytesB.length;
+  const maxLen = Math.max(a.length, b.length);
+  let diff = a.length ^ b.length;
   for (let i = 0; i < maxLen; i++) {
-    const ba = i < bytesA.length ? bytesA[i]! : 0;
-    const bb = i < bytesB.length ? bytesB[i]! : 0;
-    diff |= ba ^ bb;
+    const ca = i < a.length ? a.charCodeAt(i) : 0;
+    const cb = i < b.length ? b.charCodeAt(i) : 0;
+    diff |= ca ^ cb;
   }
   return diff === 0;
 }
