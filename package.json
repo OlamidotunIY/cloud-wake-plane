@@ -8,9 +8,9 @@
     "test": "pnpm -r --if-present test",
     "typecheck": "pnpm -r --if-present typecheck",
     "cdk:synth": "pnpm --filter @cloud-wake-plane/aws-control-plane synth",
-    "cdk:deploy": "pnpm --filter @cloud-wake-plane/aws-control-plane deploy",
-    "worker:dev": "pnpm --filter @cloud-wake-plane/cloudflare-worker dev",
-    "worker:deploy": "pnpm --filter @cloud-wake-plane/cloudflare-worker deploy"
+    "cdk:deploy": "pnpm --filter @cloud-wake-plane/aws-control-plane run deploy",
+    "worker:dev": "pnpm --filter @cloud-wake-plane/cloudflare-worker run dev",
+    "worker:deploy": "pnpm --filter @cloud-wake-plane/cloudflare-worker run deploy"
   },
   "engines": {
     "node": ">=20.0.0"
