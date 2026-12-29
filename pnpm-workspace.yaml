@@ -1,9 +1,5 @@
 packages:
   - "packages/*"
-nodeLinker: hoisted
-injectWorkspacePackages: true
-packageImportMethod: copy
-childConcurrency: 1
 allowBuilds:
   esbuild: true
   workerd: true
